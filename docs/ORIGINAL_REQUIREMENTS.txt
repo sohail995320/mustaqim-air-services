@@ -1,0 +1,1080 @@
+You are acting as the senior full-stack architect, UI/UX designer, database engineer, security engineer, QA engineer, and deployment-preparation engineer for my existing Mustaqim Air Services project.
+
+IMPORTANT CONTEXT
+
+This is NOT a new website.
+
+I already have a completed and deployed Mustaqim Air Services React + TypeScript + Vite + Tailwind website. The existing project is available to you as a ZIP/project in this Work conversation.
+
+The existing production website is already deployed on Firebase Hosting.
+
+Your job is to:
+
+1. Open and thoroughly audit the EXISTING project first.
+2. Understand everything already implemented.
+3. Preserve all working functionality, design, branding, responsiveness, bilingual behavior, SEO, Firebase configuration, and existing assets that are good.
+4. DO NOT rebuild completed features unnecessarily.
+5. DO NOT create a second unrelated project.
+6. Upgrade the existing project into the complete production-ready travel agency website + customer portal + admin management system described below.
+7. Make all modules genuinely connected and functional.
+8. Test everything before returning the finished project.
+9. Return a final ready-to-build/deploy project/ZIP.
+10. Do NOT deploy it to a different Firebase project. Deployment will be handled later in another chat to the existing Firebase Hosting site.
+
+Do not ask me to make routine technical/design decisions. Analyze the existing project and requirements and make appropriate professional decisions yourself.
+
+==================================================
+PHASE 1 — AUDIT THE EXISTING PROJECT FIRST
+==================================================
+
+Before modifying anything, inspect the complete existing project.
+
+Determine:
+
+- Existing pages
+- Existing components
+- Existing services
+- Existing tour/package functionality
+- Existing Book Now functionality
+- Existing WhatsApp integration
+- Existing language system
+- Existing contact functionality
+- Existing SEO
+- Existing Firebase configuration
+- Existing responsive behavior
+- Existing animations
+- Existing assets/images
+- Existing forms
+- Existing navigation/footer
+- Existing Google Maps implementation
+- Existing legal pages
+- Existing reviews/gallery
+- Existing build scripts
+- Existing environment variables
+- Existing deployment configuration
+- Existing security-related configuration
+
+Create an internal implementation checklist comparing the current project against the requirements below.
+
+DO NOT duplicate features that are already correctly implemented.
+
+Improve existing features only when necessary.
+
+Preserve the existing Mustaqim Air Services identity and professional appearance.
+
+==================================================
+PHASE 2 — ARCHITECTURE
+==================================================
+
+This project is changing from a mostly public website into a real multi-user travel-agency management platform.
+
+Do NOT implement production business data using localStorage or fake frontend-only storage.
+
+Choose a secure, maintainable backend architecture appropriate for this project.
+
+Preferred architecture unless the existing project strongly justifies another choice:
+
+Frontend:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Existing Firebase Hosting deployment
+
+Backend/data:
+- Supabase/PostgreSQL where appropriate
+- Supabase Authentication
+- PostgreSQL relational database
+- Row Level Security
+- Secure Storage for customer documents
+- Server-side/database functions where sensitive financial operations require them
+
+The frontend must NEVER contain service-role/admin database secrets.
+
+Use environment variables correctly.
+
+Provide:
+- database schema
+- migrations
+- RLS policies
+- required storage buckets/policies
+- setup documentation
+- seed/demo data where useful
+- environment example file
+- clear production setup instructions
+
+The application must still build cleanly for Firebase Hosting.
+
+==================================================
+PHASE 3 — PUBLIC WEBSITE
+==================================================
+
+Ensure the public website professionally includes:
+
+- Home
+- Services
+- Tour Packages
+- About Us
+- Contact Us
+- Gallery
+- Customer Reviews
+- WhatsApp integration
+- Book Now
+- Google Maps
+- Privacy Policy
+- Terms & Conditions
+
+If some already exist, preserve/improve rather than recreate unnecessarily.
+
+The website must feel like a premium modern travel agency, not an admin template.
+
+Maintain the existing branding unless improvement is clearly necessary.
+
+Make it:
+
+- responsive
+- fast
+- accessible
+- visually engaging
+- professional
+- conversion focused
+
+Use tasteful animations.
+
+Use subtle 3D/depth effects only where they improve the design:
+- hero
+- package cards
+- destination sections
+- feature highlights
+- selected dashboard visualizations
+
+Do NOT overuse 3D or heavy animations.
+
+Respect prefers-reduced-motion.
+
+Avoid animations that hurt mobile performance.
+
+If additional destination/travel imagery, illustrations, backgrounds, or visual assets are genuinely needed, GENERATE suitable original images yourself and integrate them directly into the project.
+
+Optimize generated images for web performance.
+
+Do not leave placeholder images.
+
+==================================================
+PHASE 4 — SERVICES MANAGEMENT
+==================================================
+
+Support these services:
+
+- Flight Booking
+- Hotel Booking
+- Visa Services
+- Umrah & Hajj
+- Tour Packages
+- Rent a Car
+- Airport Transfer
+
+Public users should be able to view appropriate services.
+
+Admin should be able to:
+
+- add service
+- edit service
+- activate/deactivate service
+- manage service description
+- manage service image/icon
+- manage basic service information
+
+Avoid destructive deletion when historical bookings depend on a service. Use archive/deactivate where appropriate.
+
+==================================================
+PHASE 5 — TOUR PACKAGES
+==================================================
+
+Each tour package should support:
+
+- Package Name
+- Destination
+- Description
+- Start Date
+- End Date
+- Duration
+- Price
+- Available Seats
+- Package image/gallery
+- Included items
+- Excluded items
+- itinerary where appropriate
+- active/inactive status
+
+Admin can:
+
+- create
+- edit
+- publish/unpublish
+- archive
+- manage availability
+
+Seat availability must be connected to actual confirmed bookings where appropriate and must not become negative.
+
+==================================================
+PHASE 6 — CUSTOMER AUTHENTICATION & DASHBOARD
+==================================================
+
+Implement secure customer registration/login.
+
+Customer dashboard should allow customers to:
+
+- manage profile
+- view bookings
+- view booking details
+- view booking status
+- upload required documents
+- see document approval/rejection
+- view payments
+- view payment history
+- view outstanding balance
+- download invoices
+- download payment receipts
+- download account statements
+- receive in-app notifications
+
+Implement:
+- secure authentication
+- password reset
+- protected routes
+- proper session handling
+- authorization
+
+A customer must NEVER be able to access another customer's records by changing a URL or request.
+
+==================================================
+PHASE 7 — BOOKING SYSTEM
+==================================================
+
+Customers should be able to submit bookings for services/packages.
+
+Each booking should support:
+
+- unique Booking ID
+- customer
+- service/package
+- travel details
+- origin where applicable
+- destination
+- departure/travel date
+- return date where applicable
+- number of travelers
+- traveler information
+- base price
+- discount
+- final total
+- booking status
+- payment status
+- notes
+- timestamps
+
+Use sensible booking statuses such as:
+
+- Inquiry
+- Pending
+- Confirmed
+- Processing
+- Documents Required
+- Ready
+- Completed
+- Cancelled
+
+Admin/authorized staff can update booking status.
+
+Maintain status history/auditability.
+
+==================================================
+PHASE 8 — IMPORTANT 7-DAY TRAVEL/TICKET REMINDER
+==================================================
+
+This is an important client requirement.
+
+For confirmed/upcoming flight/travel bookings:
+
+When the departure/travel date is 7 days or less away, the system must automatically identify the booking as requiring staff attention.
+
+Admin/Booking Staff should see an obvious dashboard notification/reminder such as:
+
+"Ticket / Travel Documents Need Preparation"
+
+Show:
+
+- customer name
+- booking ID
+- service
+- destination
+- departure date/time
+- days remaining
+- ticket/document preparation status
+
+Use urgency levels:
+
+More than 7 days:
+No urgent reminder.
+
+7–4 days:
+Upcoming / Preparation Required.
+
+3–2 days:
+Urgent.
+
+1 day or same day:
+Critical.
+
+Past departure date without completion:
+Overdue/action required where appropriate.
+
+Create a workflow such as:
+
+- Preparation Pending
+- In Preparation
+- Ready to Print
+- Printed
+- Issued to Customer
+
+Staff must be able to acknowledge/update this status.
+
+Once marked Printed/Issued, do not keep showing it as an unresolved alert.
+
+The dashboard should provide an "Upcoming Departures" or similar section.
+
+Provide filters such as:
+
+- Next 7 Days
+- Next 3 Days
+- Tomorrow
+- Today
+- Overdue
+
+Where browser/in-app notifications are technically appropriate, implement them.
+
+Architect the notification system so email/WhatsApp/SMS reminders can later be attached to the same event system.
+
+IMPORTANT:
+Do not pretend a web frontend can independently send guaranteed background notifications while nobody is using the application.
+
+Implement persistent database-backed reminders/in-app notifications now, and use proper scheduled/server-side mechanisms where available.
+
+Document any external provider/API required for future WhatsApp/SMS/email delivery.
+
+==================================================
+PHASE 9 — DOCUMENT MANAGEMENT
+==================================================
+
+Customers can securely upload:
+
+- CNIC
+- Passport
+- Photos
+- Visa Documents
+- Other Required Documents
+
+Requirements:
+
+- private secure storage
+- file type validation
+- file size validation
+- authorization
+- customer ownership
+- upload status
+- document type
+- uploaded date
+- expiry date where appropriate
+- admin review
+- approve/reject
+- rejection reason
+- document status history
+
+Sensitive documents must NOT be publicly accessible by permanent open URLs.
+
+Use secure/private access patterns.
+
+==================================================
+PHASE 10 — PAYMENTS & ACCOUNTS
+==================================================
+
+For each booking track:
+
+- Total Amount
+- Discount
+- Final Amount
+- Amount Paid
+- Remaining Balance
+- Due Date
+- Payment Status
+- Payment Method
+- Transaction/Reference ID
+- Payment Date
+
+Payment methods:
+
+- Cash
+- Bank Transfer
+- JazzCash
+- Easypaisa
+- Card
+- Online Payment Gateway
+
+IMPORTANT:
+
+Cash/bank/JazzCash/Easypaisa/card can initially support manual/admin-recorded payments unless a real provider API is configured.
+
+Do NOT fake successful online payment processing.
+
+Create a proper payment provider abstraction/interface for future real gateway integration.
+
+==================================================
+PHASE 11 — INSTALLMENTS
+==================================================
+
+Support multiple/partial payments.
+
+Financial calculation:
+
+Remaining Balance =
+Final Amount − Sum of valid/non-reversed payments
+
+Each payment should:
+
+- update account balance
+- create a payment record
+- generate receipt
+- appear in customer account history
+- update payment status
+
+Support statuses such as:
+
+- Unpaid
+- Partially Paid
+- Paid
+- Overdue
+- Refunded/Partially Refunded where applicable
+
+Financial calculations must be authoritative and protected against accidental client-side manipulation.
+
+Use database transactions/server-side operations where necessary.
+
+Never use floating-point arithmetic carelessly for money.
+
+==================================================
+PHASE 12 — INVOICES, RECEIPTS & STATEMENTS
+==================================================
+
+Generate professional downloadable/printable:
+
+- Booking Invoice
+- Payment Receipt
+- Installment Receipt
+- Final Receipt
+- Customer Account Statement
+
+Documents should contain appropriate:
+
+- Mustaqim Air Services branding
+- customer details
+- booking ID
+- invoice/receipt number
+- booking details
+- payment information
+- amount paid
+- outstanding balance
+- dates
+- agency contact information
+
+Provide print-friendly layouts.
+
+Prevent duplicate receipt/invoice numbering.
+
+==================================================
+PHASE 13 — CANCELLATION & REFUNDS
+==================================================
+
+Support:
+
+- booking cancellation
+- cancellation reason
+- cancellation date
+- cancellation charges
+- refundable amount
+- refund amount
+- refund date
+- refund method
+- refund reference
+- refund status
+
+Statuses may include:
+
+- Requested
+- Approved
+- Processing
+- Completed
+- Rejected
+
+Refunds must correctly affect:
+
+- customer balance
+- financial reporting
+- booking financial summary
+- account statement
+
+Never simply delete original financial transactions.
+
+Maintain auditability.
+
+==================================================
+PHASE 14 — SALES, COSTS, EXPENSES & PROFIT
+==================================================
+
+Track separately:
+
+- Customer Sales
+- Supplier/Service Costs
+- Agency Expenses
+- Refunds
+
+Calculate meaningful business metrics.
+
+Do not oversimplify accounting.
+
+Clearly define what constitutes recognized sales/revenue in the implementation.
+
+Provide appropriate dashboard/report calculations for:
+
+Gross Sales
+− Refunds
+− Supplier/Service Costs
+− Agency Expenses
+= Net Profit
+
+Use consistent date handling.
+
+==================================================
+PHASE 15 — ADMIN DASHBOARD
+==================================================
+
+Create a polished, responsive Admin Portal.
+
+Dashboard should show:
+
+- Total Customers
+- Total Bookings
+- Today's Bookings
+- Upcoming Departures
+- 7-Day Ticket/Travel Preparation Alerts
+- Today's Sales
+- Monthly Sales
+- Payments Received
+- Outstanding Amount
+- Expenses
+- Refunds
+- Net Profit
+- Pending Documents
+- Recent Bookings
+- Payment Due/Overdue alerts
+- New inquiries
+
+Use useful charts only where they genuinely help.
+
+Admin should be able to manage:
+
+- Customers
+- Services
+- Packages
+- Bookings
+- Payments
+- Installments
+- Expenses
+- Refunds
+- Invoices
+- Reviews
+- Gallery
+- Website Content
+- Documents
+- Notifications
+- Staff
+- Roles/Permissions
+
+==================================================
+PHASE 16 — REPORTING
+==================================================
+
+Implement reports for:
+
+- Sales
+- Bookings
+- Payments
+- Outstanding Balances
+- Expenses
+- Refunds
+- Profit
+- Customer History
+
+Provide useful filters:
+
+- Today
+- Yesterday
+- This Week
+- This Month
+- Custom Date Range
+- status
+- service/package
+- customer where appropriate
+
+Export reports to:
+
+- PDF
+- Excel/XLSX
+
+Exports must reflect the selected filters.
+
+==================================================
+PHASE 17 — NOTIFICATIONS
+==================================================
+
+Build a centralized notification/event system for:
+
+- New Booking
+- Booking Confirmation
+- Booking Status Change
+- Upcoming Travel/Ticket Preparation
+- Payment Received
+- Payment Due
+- Payment Overdue
+- Document Approved
+- Document Rejected
+- Refund Update
+- New Inquiry
+
+Implement working in-app notifications.
+
+Provide notification read/unread state.
+
+Email, WhatsApp Business and SMS should be designed as provider integrations.
+
+If credentials/APIs are not available, DO NOT fabricate them.
+
+Instead:
+
+- build clean integration points
+- provide environment variables
+- provide provider interfaces/functions
+- document setup
+
+Existing public WhatsApp contact functionality should continue working.
+
+==================================================
+PHASE 18 — STAFF & ROLE-BASED SECURITY
+==================================================
+
+Roles:
+
+- Super Admin
+- Admin
+- Booking Staff
+- Accounts Staff
+- Visa Staff
+- Customer
+
+Create sensible permissions automatically.
+
+Example:
+
+Super Admin:
+full access.
+
+Admin:
+most operational management.
+
+Booking Staff:
+customers, bookings, packages, ticket preparation.
+
+Accounts Staff:
+payments, expenses, invoices, refunds, financial reports.
+
+Visa Staff:
+visa bookings and relevant customer documents.
+
+Customer:
+only their own profile/bookings/documents/payments.
+
+Enforce permissions in BOTH:
+
+- frontend UI
+- backend/database authorization
+
+Do not rely on hidden buttons as security.
+
+Include:
+
+- secure login
+- HTTPS compatibility
+- RLS/access policies
+- audit logs
+- secure document storage
+- safe validation
+- authorization checks
+- protected financial operations
+
+Provide an appropriate backup/recovery strategy/documentation.
+
+==================================================
+PHASE 19 — AUDIT LOGS
+==================================================
+
+Record important administrative actions such as:
+
+- booking changes
+- payment creation/reversal
+- discounts
+- refunds
+- document approval/rejection
+- package changes
+- staff/permission changes
+- important account changes
+
+Include:
+
+- actor
+- action
+- record/entity
+- timestamp
+- useful before/after metadata where appropriate
+
+Financial audit records should not be casually deletable.
+
+==================================================
+PHASE 20 — WEBSITE CONTENT MANAGEMENT
+==================================================
+
+Admin should be able to manage appropriate public content without editing source code, including where sensible:
+
+- services
+- packages
+- gallery
+- testimonials/reviews
+- selected homepage content
+- contact information
+- agency information
+
+Do not build an unnecessarily complicated CMS.
+
+==================================================
+PHASE 21 — FUTURE INTEGRATION READINESS
+==================================================
+
+Architect cleanly for future:
+
+- Flight API
+- Hotel API
+- Online Payment Gateway
+- WhatsApp Business API
+- SMS Gateway
+- Email provider
+- Mobile App
+- Multiple branches
+- Multiple currencies
+
+DO NOT implement fake flight/hotel inventory.
+
+Until real APIs are connected, booking requests should operate as agency-managed requests/bookings.
+
+Clearly distinguish:
+
+"Request a Flight Booking"
+
+from pretending that the website has live airline inventory.
+
+==================================================
+PHASE 22 — DATA RELATIONSHIPS
+==================================================
+
+The core system must genuinely connect:
+
+Customer
+→ Booking
+→ Travelers
+→ Documents
+→ Payments
+→ Invoice
+→ Balance
+→ Account Statement
+→ Cancellation/Refund
+→ Reports
+→ Notifications
+→ Audit Log
+
+Avoid duplicate sources of truth.
+
+Design normalized relational data where appropriate.
+
+==================================================
+PHASE 23 — QUALITY & UX
+==================================================
+
+The entire system must be:
+
+- responsive
+- secure
+- fast
+- scalable
+- maintainable
+- easy for non-technical agency staff
+- mobile friendly
+- desktop friendly
+- accessible
+- visually consistent
+
+Use loading states.
+
+Use useful empty states.
+
+Use clear error messages.
+
+Use confirmation dialogs for destructive actions.
+
+Prevent accidental duplicate submissions.
+
+Prevent duplicate payment creation where practical.
+
+Use pagination/search/filtering for large lists.
+
+Use form validation.
+
+Handle network/database errors gracefully.
+
+==================================================
+PHASE 24 — PERFORMANCE
+==================================================
+
+Optimize:
+
+- route/code splitting
+- images
+- lazy loading
+- database queries
+- unnecessary re-renders
+- large tables
+- dashboard requests
+
+Do not add large dependencies without justification.
+
+Preserve good Lighthouse/SEO performance where possible.
+
+==================================================
+PHASE 25 — SEO
+==================================================
+
+Preserve the existing production SEO configuration.
+
+Do not break:
+
+- sitemap.xml
+- robots.txt
+- canonical URLs
+- metadata
+- Search Console verification file
+- existing Firebase production URL configuration
+
+Ensure public pages are indexable.
+
+Ensure customer/admin/private routes are NOT intended for Google indexing.
+
+==================================================
+PHASE 26 — TESTING
+==================================================
+
+Do not consider the project finished merely because it compiles.
+
+Test the complete important workflow.
+
+At minimum verify:
+
+Customer:
+register
+→ login
+→ profile
+→ select service/package
+→ booking
+→ upload document
+→ see booking
+→ see payment/balance
+→ download invoice/receipt
+
+Admin:
+login
+→ receive booking
+→ update booking
+→ review documents
+→ record payment
+→ partial payment
+→ remaining balance
+→ receipt
+→ upcoming departure reminder
+→ mark ticket prepared/printed
+→ cancellation/refund
+→ reports
+
+Security:
+- customer cannot access another customer's records
+- unauthorized users cannot access admin routes
+- roles cannot perform unauthorized actions
+- sensitive documents are private
+- financial values cannot simply be manipulated through the browser
+
+Financial:
+- discounts
+- partial payments
+- full payments
+- refunds
+- balances
+- expenses
+- profit calculations
+
+Travel reminder:
+Test:
+- 10 days away
+- 7 days away
+- 3 days away
+- tomorrow
+- today
+- past departure
+- already printed/issued
+
+Also run:
+
+- TypeScript/typecheck
+- lint
+- automated tests
+- production build
+- release checks already included in the project
+
+Fix all errors.
+
+Do not return a project with knowingly broken core functionality.
+
+==================================================
+PHASE 27 — DEMO/INITIAL DATA
+==================================================
+
+Where useful, provide realistic but clearly non-production seed/demo data for testing.
+
+Do not mix demo records with production records silently.
+
+Provide a safe way to create the initial Super Admin.
+
+Do not hard-code production passwords.
+
+==================================================
+PHASE 28 — DOCUMENTATION
+==================================================
+
+Update/create:
+
+README.md
+SETUP.md
+DEPLOYMENT.md
+DATABASE_SETUP.md
+
+Explain:
+
+- prerequisites
+- installation
+- environment variables
+- backend setup
+- database migrations
+- storage setup
+- initial Super Admin creation
+- local development
+- testing
+- build
+- Firebase Hosting deployment
+- notification integrations
+- backup approach
+- future API integration points
+
+Keep instructions simple enough that I can follow them later one step at a time.
+
+==================================================
+PHASE 29 — EXISTING FIREBASE DEPLOYMENT
+==================================================
+
+IMPORTANT:
+
+The existing Firebase project/site must be preserved.
+
+Do NOT change the production site to another Firebase project.
+
+Do NOT destroy the existing Firebase configuration.
+
+The final frontend must remain deployable to the same Firebase Hosting project/site.
+
+Do not deploy it yourself unless this Work environment is explicitly authorized and deployment is part of the existing workflow.
+
+I will return to another ChatGPT conversation for final deployment.
+
+==================================================
+PHASE 30 — FINAL DELIVERABLE
+==================================================
+
+When all implementation is complete:
+
+1. Perform a final audit against EVERY requirement in this prompt.
+2. Compare against the original existing project.
+3. Ensure existing working functionality was not accidentally lost.
+4. Run all tests.
+5. Run production build.
+6. Fix all errors and important warnings.
+7. Verify responsive behavior.
+8. Verify English/Urdu functionality if already part of the project.
+9. Verify public website and admin/customer portal.
+10. Verify security policies.
+11. Verify financial calculations.
+12. Verify the 7-day travel/ticket reminder workflow.
+13. Verify SEO files remain correct.
+14. Clean unnecessary development artifacts.
+15. Return the complete updated project as a downloadable ZIP.
+
+At the end, give me a concise implementation report containing:
+
+- Existing features preserved
+- New features implemented
+- Backend architecture used
+- Database/migrations created
+- Security implemented
+- Tests performed
+- Build result
+- Any external integrations that require credentials
+- Exact setup steps still required from me
+- Exact deployment readiness status
+
+IMPORTANT FINAL RULES
+
+Do not claim something works unless it is actually implemented/tested.
+
+Do not fake external APIs.
+
+Do not expose secrets.
+
+Do not replace real security with frontend-only restrictions.
+
+Do not use localStorage as the production database.
+
+Do not unnecessarily rebuild already-completed sections.
+
+Do not leave major requirements as TODOs when they can reasonably be implemented.
+
+Make professional technical/design decisions yourself rather than repeatedly asking me.
+
+If external credentials are genuinely required (for example payment gateway, WhatsApp Business API, SMS or email provider), complete everything possible without those credentials and clearly identify only that external connection as pending.
+
+Generate and integrate any additional visual assets yourself if they materially improve the website.
+
+The final result should feel like one unified professional Mustaqim Air Services platform—not a public website and a disconnected generic admin template.
+
+Proceed with the full project audit and implementation now.
