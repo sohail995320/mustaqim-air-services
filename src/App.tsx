@@ -12,6 +12,7 @@ import { HowItWorks } from './components/HowItWorks'
 import { Testimonials } from './components/Testimonials'
 import { CTA } from './components/CTA'
 import { Contact } from './components/Contact'
+import { Faq } from './components/Faq'
 import { Footer, FloatingActions } from './components/Footer'
 
 export default function App() {
@@ -25,5 +26,5 @@ export default function App() {
     elements.forEach(element => { element.classList.add('reveal-ready'); observer.observe(element) })
     return () => { observer.disconnect(); elements.forEach(element => element.classList.remove('reveal-ready')) }
   }, [])
-  return <PublicContentProvider><a className="skip-link" href="#main">{t("Skip to content")}</a><div id="home" /><Navbar /><main id="main"><Hero /><TravelInquiry /><Services /><ConnectedTravel /><Destinations /><WhyChooseUs /><About /><HowItWorks /><Testimonials /><CTA /><Contact /></main><Footer /><FloatingActions /></PublicContentProvider>
+  return <PublicContentProvider><a className="skip-link" href="#main">{t("Skip to content")}</a><div id="home" /><Navbar /><main id="main"><Hero /><TravelInquiry /><Services /><ConnectedTravel /><Destinations /><WhyChooseUs /><About /><HowItWorks /><Testimonials /><CTA /><Faq /><Contact /></main><Footer /><FloatingActions /></PublicContentProvider>
 }

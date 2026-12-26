@@ -332,3 +332,11 @@ input[type="tel"], input[type="date"] { direction: ltr; text-align: start; }
   .back-to-top { width: 34px; height: 34px; }
   .footer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
+
+/* FAQ (SEO round) */
+.faq-list { display: grid; gap: 12px; max-width: 860px; }
+.faq-item { border: 1px solid #dbe5ee; border-radius: 14px; padding: 18px 22px; background: #fff; }
+.faq-item summary { cursor: pointer; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item h3 { display: inline; font-size: 17px; margin: 0; }
+.faq-item p { margin: 12px 0 2px; line-height: 1.8; }

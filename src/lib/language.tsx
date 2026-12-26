@@ -20,10 +20,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = language
     document.documentElement.dir = language === 'ur' ? 'rtl' : 'ltr'
     if (window.location.pathname !== '/') return
-    document.title = language === 'ur' ? 'مستقیم ایئر سروسز | تیمرگرہ میں سفر اور ایئر ٹکٹ کی سہولت' : 'Mustaqim Air Services | Travel & Air Ticketing in Timergara'
+    document.title = language === 'ur' ? 'مستقیم ایئر سروسز | تیمرگرہ میں سفر اور ایئر ٹکٹ کی سہولت' : 'Mustaqim Air Services Timergara | Air Tickets & Travel Agency in Lower Dir'
     document.querySelector('meta[name="description"]')?.setAttribute('content', language === 'ur'
       ? 'مستقیم ایئر سروسز، تیمرگرہ، لوئر دیر میں ملکی اور بین الاقوامی سفر اور ایئر ٹکٹ کے لیے فیصل سے رابطہ کریں۔'
-      : 'Mustaqim Air Services provides travel and air ticketing assistance in Timergara, Lower Dir. Contact Faisal for domestic and international travel inquiries.')
+      : 'Mustaqim Air Services is a travel agency in Timergara, Lower Dir for air ticket booking — domestic & international flights. Contact Faisal on WhatsApp.')
   }, [language])
   const setLanguage = (next: Language) => {
     updateLanguage(next)
